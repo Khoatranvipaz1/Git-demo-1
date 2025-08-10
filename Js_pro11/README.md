@@ -31,3 +31,24 @@ git pull
 git add .
 git commit -m "Thông điệp"
 git push
+git checkout -b ten_branch_moi
+# Đổi tên branch hiện tại
+git branch -m ten_cu ten_moi
+
+git checkout -b <tên-branch>
+
+# 1. Đổi tên branch ở local
+git branch -m ten_cu ten_moi
+
+# 2. Xóa branch cũ trên GitHub
+git push origin --delete ten_cu
+
+# 3. Push branch mới lên GitHub
+git push -u origin ten_moi
+
+git checkout master      # chuyển sang master
+git merge feature-login  # gộp code từ nhánh feature-login vào master
+
+git restore --source=master path/to/file = git checkout master -- path/to/file
+
+git restore Js_pro11/README.md

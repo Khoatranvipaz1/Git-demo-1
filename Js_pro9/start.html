@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toast Nofication - Easy Tutorials</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" />
+
+</head>
+
+<body>
+    <div class="buttons">
+        <button onclick="showToast(successMsg,'success')">Success</button>
+        <button onclick="showToast(errorMsg, 'error')">Error</button>
+        <button onclick="showToast(invalidMsg, 'invalid')">Invalid</button>
+    </div>
+    <div id="toastBox"></div>
+
+    <script>
+        let toastBox = document.getElementById('toastBox')
+        let successMsg = '<i class="fa-solid fa-circle-check"></i> Successfully submitted';
+        let errorMsg = '<i class="fa-solid fa-circle-xmark"></i> Please fix the error';
+        let invalidMsg = '<i class="fa-solid fa-circle-exclamation"></i> Invalid input, please check again';
+
+
+        function showToast(msg, type) {
+            let toast = document.createElement('div');
+            toast.classList.add('toast');
+            toast.innerHTML = msg;
+            toastBox.appendChild(toast);
+
+            if (type) {
+                toast.classList.add(type); // thêm class: success / error / invalid
+            }
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

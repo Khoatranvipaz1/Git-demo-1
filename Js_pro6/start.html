@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator - Easy Tutorials</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="calculator">
+            <h1>JavaScript<br><span>Age Calculator</span></h1>
+            <div class="input-box">
+                <input type="date" id="date">
+                <button>Calculator</button>
+            </div>
+            <p id="result"></p>
+        </div>
+    </div>
+    <script>
+        let userInput = document.getElementById("date")
+        userInput.max = new Date().toISOString().split("T")[0];
+        let result = document.getElementById("result")
+        function calculatorAge() {
+            let birthDate = new Date(userInput.value);
+
+            let d1 = birthDate.getDate();
+            let m1 = birthDate.getMonth() + 1;
+            let y1 = birthDate.getFullYear();
+
+            let today = new Date();
+
+            let d2 = today.getDate();
+            let m2 = today.getMonth() + 1;
+            let y2 = today.getFullYear();
+
+            let d3, m3, y3;
+
+            // Xử lý ngày
+            if (d2 >= d1) {
+                d3 = d2 - d1;
+            } else {
+                m2--; // Mượn 1 tháng
+                d2 += new Date(y2, m2, 0).getDate(); // Thêm số ngày của tháng trước
+                d3 = d2 - d1;
+            }
+
+            // Xử lý tháng
+            if (m2 >= m1) {
+                m3 = m2 - m1;
+            } else {
+                y2--; // Mượn 1 năm
+                m2 += 12;
+                m3 = m2 - m1;
+            }
+
+            // Xử lý năm
+            y3 = y2 - y1;
+            result.innerHTML = `Bạn đã sống: <span>${y3}</span> năm,
+            <span>${m3}</span> tháng,
+            <span>${d3}</span> ngày`;
+        }
+        function getDaysInMonth(year, month) {
+            return new Date(year, month, 0).getDate();
+        }
+        document.querySelector(".input-box button").addEventListener("click", calculatorAge);
+
+    </script>
+</body>
+
+</html>
